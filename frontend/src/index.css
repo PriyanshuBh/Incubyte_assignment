@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Warm Cream-Yellowish Skeuomorphic Palette (Default) */
+    --ink-primary: #1A1A1A;
+    --ink-secondary: #4F4736;
+    --accent-link: #0052D1;
+    --page-bg-base: #F6ECCB;
+    --page-bg-grad:
+      radial-gradient(circle at 18% 0%, rgba(255, 253, 244, 0.88) 0%, transparent 45%),
+      radial-gradient(circle at 86% 14%, rgba(217, 164, 52, 0.14) 0%, transparent 42%),
+      linear-gradient(180deg, #FFFDF3 0%, #FDF7E2 18%, #FAF0CE 42%, #F5E7BC 72%, #EEDBA6 100%);
+    --card-bg-grad: linear-gradient(
+      180deg,
+      #FFFDF7 0%,
+      #FEFAED 14%,
+      #FCF5DE 32%,
+      #FAF0D0 54%,
+      #F7EAC2 74%,
+      #F3E3B4 88%,
+      #EFE0AC 100%
+    );
+    --card-border: rgba(124, 102, 52, 0.28);
+    --card-highlight: rgba(255, 255, 255, 0.95);
+    --card-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -1px 0 rgba(110, 88, 42, 0.12),
+      0 2px 6px rgba(56, 44, 18, 0.08),
+      0 10px 24px rgba(56, 44, 18, 0.1);
+    --card-shadow-hover:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(110, 88, 42, 0.14),
+      0 6px 14px rgba(56, 44, 18, 0.12),
+      0 18px 34px rgba(56, 44, 18, 0.15);
+    --recessed-bg: linear-gradient(180deg, #E3D6AD 0%, #EADFC0 24%, #F1E8CE 65%, #F6EFDA 100%);
+    --recessed-border: rgba(110, 88, 42, 0.28);
+    --recessed-shadow: inset 0 2px 5px rgba(56, 44, 18, 0.16), 0 1px 0 rgba(255, 255, 255, 0.78);
+    --input-bg: linear-gradient(180deg, #FAF3DC 0%, #FFFDF5 24%, #FFFFFF 100%);
+    --input-border: rgba(110, 88, 42, 0.34);
+    --input-ring-offset: #FFFDF5;
+    --btn-sec-bg: linear-gradient(180deg, #FFFDF7 0%, #FBF3D9 35%, #F2E5BE 78%, #E9D9AA 100%);
+    --btn-sec-hover: linear-gradient(180deg, #FFFFFF 0%, #F7ECC8 45%, #ECDCA9 100%);
+    --btn-sec-border: rgba(110, 88, 42, 0.36);
+    --btn-sec-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 3px rgba(56, 44, 18, 0.12);
+    --stamp-bg: linear-gradient(180deg, #F6ECD0 0%, #EADBB2 52%, #DFCC9B 100%);
+    --stamp-border: rgba(110, 88, 42, 0.35);
+    --seam-color: rgba(110, 88, 42, 0.26);
+    --notch-bg: #F6E9C3;
+    --skeleton-bg: linear-gradient(90deg, #EBDCAC 0%, #FAF2D6 45%, #EBDCAC 90%);
+    --alert-bg: #FEF2F2;
+    --alert-border: rgba(185, 28, 28, 0.35);
+    --alert-text: #991B1B;
+  }
+
+  :root[data-theme="dark"] {
+    /* Charcoal Brushed-Metal Skeuomorphic Dark Palette */
+    --ink-primary: #F3F0E6;
+    --ink-secondary: #B8B2A4;
+    --accent-link: #4D94FF;
+    --page-bg-base: #18191D;
+    --page-bg-grad:
+      radial-gradient(circle at 18% 0%, rgba(56, 62, 74, 0.35) 0%, transparent 45%),
+      radial-gradient(circle at 86% 12%, rgba(0, 102, 255, 0.12) 0%, transparent 42%),
+      linear-gradient(180deg, #212329 0%, #1C1E23 24%, #18191E 54%, #141519 82%, #111216 100%);
+    --card-bg-grad: linear-gradient(
+      180deg,
+      #30333B 0%,
+      #2B2D35 16%,
+      #26282F 36%,
+      #22242A 58%,
+      #1E2025 78%,
+      #1A1C21 92%,
+      #17191D 100%
+    );
+    --card-border: rgba(255, 255, 255, 0.12);
+    --card-highlight: rgba(255, 255, 255, 0.11);
+    --card-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.11),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+      0 4px 10px rgba(0, 0, 0, 0.36),
+      0 14px 28px rgba(0, 0, 0, 0.38);
+    --card-shadow-hover:
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+      0 8px 18px rgba(0, 0, 0, 0.45),
+      0 20px 38px rgba(0, 0, 0, 0.48);
+    --recessed-bg: linear-gradient(180deg, #121317 0%, #16171B 35%, #1A1C21 100%);
+    --recessed-border: rgba(255, 255, 255, 0.1);
+    --recessed-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.06);
+    --input-bg: linear-gradient(180deg, #14151A 0%, #191B20 40%, #1E2026 100%);
+    --input-border: rgba(255, 255, 255, 0.16);
+    --input-ring-offset: #1E2026;
+    --btn-sec-bg: linear-gradient(180deg, #3A3D47 0%, #30333B 35%, #262930 80%, #202228 100%);
+    --btn-sec-hover: linear-gradient(180deg, #434752 0%, #363942 50%, #2A2D34 100%);
+    --btn-sec-border: rgba(255, 255, 255, 0.16);
+    --btn-sec-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 4px rgba(0, 0, 0, 0.35);
+    --stamp-bg: linear-gradient(180deg, #353841 0%, #292C33 55%, #212329 100%);
+    --stamp-border: rgba(255, 255, 255, 0.16);
+    --seam-color: rgba(255, 255, 255, 0.14);
+    --notch-bg: #17181D;
+    --skeleton-bg: linear-gradient(90deg, #22242A 0%, #2E3139 45%, #22242A 90%);
+    --alert-bg: rgba(127, 29, 29, 0.35);
+    --alert-border: rgba(248, 113, 113, 0.4);
+    --alert-text: #FCA5A5;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink-primary);
+    background-color: var(--page-bg-base);
+    background-image: var(--page-bg-grad);
+    min-height: 100dvh;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  code, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Semantic theme helpers */
+.text-ink {
+  color: var(--ink-primary);
+}
+.text-muted {
+  color: var(--ink-secondary);
+}
+.text-accent {
+  color: var(--accent-link);
+}
+.border-seam {
+  border-color: var(--seam-color);
+}
+.bg-notch {
+  background-color: var(--notch-bg);
+}
+.skeuo-alert {
+  background: var(--alert-bg);
+  border: 1px solid var(--alert-border);
+  color: var(--alert-text);
+}
+
+/* Subtle tactile paper / brushed surface grain (inline SVG noise) */
+.texture-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.038'/%3E%3C/svg%3E");
+}
+
+/* Stitched dark leather & brushed gunmetal navbar / header bar (8-stop gradient) */
+.skeuo-leather-bar {
+  background: linear-gradient(
+    180deg,
+    #34353A 0%,
+    #2B2C30 14%,
+    #25262A 32%,
+    #212226 52%,
+    #1D1E22 72%,
+    #1A1B1E 88%,
+    #17181B 96%,
+    #141517 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 6px 20px rgba(26, 26, 26, 0.28),
+    0 2px 6px rgba(26, 26, 26, 0.22);
+}
+
+/* Raised tactile cardstock / brushed metal surface */
+.skeuo-card {
+  background: var(--card-bg-grad);
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  box-shadow: var(--card-shadow);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skeuo-card-interactive:hover {
+  transform: scale(1.015) translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Recessed well for control strips, tabs, and steppers */
+.skeuo-recessed {
+  background: var(--recessed-bg);
+  border: 1px solid var(--recessed-border);
+  box-shadow: var(--recessed-shadow);
+}
+
+.skeuo-input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 0.5rem;
+  color: var(--ink-primary);
+  box-shadow: inset 0 1.5px 3px rgba(26, 26, 26, 0.14), 0 1px 0 var(--card-highlight);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.skeuo-input:focus {
+  outline: none;
+  border-color: #0066FF;
+  box-shadow:
+    inset 0 1px 2px rgba(26, 26, 26, 0.1),
+    0 0 0 2px var(--input-ring-offset),
+    0 0 0 4px #0066FF;
+}
+
+/* Glossy 9-stop tactile primary button (#0066FF cobalt) */
+.skeuo-btn-primary {
+  background: linear-gradient(
+    180deg,
+    #3B8BFF 0%,
+    #267DFF 12%,
+    #1471FF 28%,
+    #0668FB 45%,
+    #0066FF 55%,
+    #005CE8 72%,
+    #0052D1 86%,
+    #0048BA 95%,
+    #003FA6 100%
+  );
+  border: 1px solid #003D9E;
+  border-radius: 0.5rem;
+  color: #FFFFFF;
+  font-weight: 600;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 2px 5px rgba(26, 26, 26, 0.22),
+    0 1px 2px rgba(26, 26, 26, 0.16);
+  transition: transform 120ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+
+.skeuo-btn-primary:hover:not(:disabled) {
+  filter: brightness(0.93);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24),
+    0 4px 10px rgba(26, 26, 26, 0.25),
+    0 2px 4px rgba(26, 26, 26, 0.16);
+}
+
+.skeuo-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.35),
+    0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.skeuo-btn-primary:disabled {
+  background: linear-gradient(180deg, #9C9688 0%, #868074 55%, #736E63 100%);
+  border-color: #635F55;
+  color: #EAE6DC;
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  cursor: not-allowed;
+}
+
+/* Brushed secondary / ghost button */
+.skeuo-btn-secondary {
+  background: var(--btn-sec-bg);
+  border: 1.5px solid var(--btn-sec-border);
+  border-radius: 0.5rem;
+  color: var(--ink-primary);
+  font-weight: 600;
+  box-shadow: var(--btn-sec-shadow);
+  transition: transform 120ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.skeuo-btn-secondary:hover:not(:disabled) {
+  background: var(--btn-sec-hover);
+}
+
+.skeuo-btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 3px rgba(26, 26, 26, 0.2);
+}
+
+/* Embossed metallic/cream badge */
+.skeuo-stamp {
+  background: var(--stamp-bg);
+  border: 1px solid var(--stamp-border);
+  color: var(--ink-primary);
+  box-shadow: inset 0 1px 0 var(--card-highlight), 0 1px 1px rgba(26, 26, 26, 0.12);
+}
+
+/* Entry animation */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-enter {
+  animation: cardEnter 540ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeuo-skeleton {
+  background: var(--skeleton-bg);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
